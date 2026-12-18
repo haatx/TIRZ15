@@ -13,7 +13,7 @@ const clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
 const tab=v=>$('input[name=section][value="'+v+'"]');
 const icon=name=>'<svg aria-hidden="true" class="ic"><use href="#'+name+'-icon"/></svg>';
 const siteFor=id=>sites.find(site=>id===site[0]);
-const narrow=()=>matchMedia('(max-width:969px)').matches;
+const narrow=()=>getComputedStyle($('#explorer')).display!=='grid';
 const announce=str=>{$('#status').textContent=str};
 function svg(tag,attrs,target){
   const el=document.createElementNS(ns,tag);
@@ -61,7 +61,7 @@ function save(){
 function changePanel(mode){
   tab(mode).checked=true;
   $('#layers').hidden=mode!=='layers';$('#index').hidden=mode!=='index';
-  $('#panels').scrollTop=0;
+  $('#panels').scrollTop=0;placeNote();
 }
 all('input[name=section]').forEach(r=>r.onchange=()=>changePanel(r.value));
 function toMap(){
@@ -120,7 +120,17 @@ function filter(code){
   state.only=state.only===code?'':code;
   renderFilter();save();toMap();announce($('#mapTitle').textContent);
 }
+// Keep a single source note and its accessible description at every size.
+const mapNote=$('#mapDesc');
+function placeNote(){
+ if(document.body.classList.contains('wide'))return;
+ const belowKey=!!state.layer && !$('#layers').hidden && narrow();
+ if(belowKey && mapNote.parentElement!==key)key.append(mapNote);
+ if(!belowKey && mapNote.parentElement===key)$('#copyfallback').before(mapNote);
+}
 function drawLayer(){
+ // Preserve the note when the key is rewritten for the next layer.
+ if(mapNote.parentElement===key)$('#copyfallback').before(mapNote);
  const id=state.layer,info=layers[id],compare=id==='compare';
  tip.hidden=true;
  $('#survey').replaceChildren();$('#proposal').replaceChildren();
@@ -134,7 +144,7 @@ function drawLayer(){
  if(!id){
    key.innerHTML=baseKey;
    $('#mapTitle').textContent=state.show.sites?'Preliminary artwork opportunity sites':'East Downtown, Houston';
-   $('#mapDesc').textContent='Drag to pan. Scroll or pinch to zoom.';
+   $('#mapDesc').textContent='';
  }else{
    if(compare){
      paintNetwork('parcel',$('#survey'));paintNetwork('after',$('#proposal'));
@@ -151,7 +161,7 @@ function drawLayer(){
    const note=['priority','repairs','after','compare'].includes(id)?'The plan assumes a proposed highway layout.':'The survey reflects conditions in 2021.';
    $('#mapDesc').textContent='TIRZ 15 Mobility Plan (2022) · '+source+'. Approximate linework. '+note;
  }
- split.value=state.divider;drawViewport();
+ placeNote();split.value=state.divider;drawViewport();
 }
 function choose(id){
  state.layer=id===state.layer?'':id;state.only='';
@@ -249,6 +259,7 @@ function drawViewport(){
    node.setAttribute('transform','translate('+x+' '+y+') scale('+size+') translate('+(-x)+' '+(-y)+')');
  }
  if(state.site)ring(state.site);
+ view.classList.toggle('at-fit',state.z===1);
  const width=view.clientWidth;
  const names=all('.split-names span');
  if(names.length){
@@ -260,6 +271,8 @@ function drawViewport(){
  const cut=box.x+box.w*state.divider/100;
  $('#leftRect').setAttribute('width',cut);
  $('#rightRect').setAttribute('x',cut);
+ // The projection must reach the far edge even when the divider is all the way left.
+ $('#rightRect').setAttribute('width',Math.max(0,box.x+box.w-cut));
  $('#swipe').style.setProperty('--where',state.divider+'%');
  split.setAttribute('aria-valuetext',state.divider+'% survey, '+(100-state.divider)+'% projection');
  const px=view.clientWidth/box.w*.072;
@@ -282,7 +295,7 @@ function expand(){
  btn.setAttribute('aria-pressed',wide);btn.innerHTML=icon(wide?'back':'full');
  btn.title=wide?'Restore map size':'Expand map';btn.setAttribute('aria-label',btn.title);
  for(const el of all('main > :not(.explorer):not(#status)'))el.inert=wide;
- drawViewport();
+ placeNote();drawViewport();
 }
 $('#expand').onclick=expand;
 document.addEventListener('keydown',ev=>{
@@ -398,6 +411,14 @@ if(location.origin==='https://haatx.github.io'||(['localhost','127.0.0.1'].inclu
 function load(){
  readView();syncBase();drawLayer();selectSite(state.site);search();
 }
-load();new ResizeObserver(drawViewport).observe(view);
+// Keep the original map proportions. Allow for the header's real height after
+// wrapping, browser text zoom, and a swap from system fonts to Roobert.
+const hero=$('.hero');
+function measureHeading(){
+ document.documentElement.style.setProperty('--heading-height',Math.ceil(hero.getBoundingClientRect().height)+'px');
+}
+measureHeading();
+new ResizeObserver(measureHeading).observe(hero);
+load();new ResizeObserver(()=>{placeNote();drawViewport()}).observe(view);
 window.addEventListener('hashchange',load);
 })();
