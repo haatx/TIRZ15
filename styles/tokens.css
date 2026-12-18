@@ -1,0 +1,331 @@
+/* Resource Hub Design System — generated from tokens.json */
+:root, [data-theme="light"] {
+  --navy: #06205c; /* Brand navy and the darkest ink. Text on `paper` (14.1:1) and `paper-2` (13.01:1); the filled button, section rules, focus outlines and the chart plate. `--navy` in code. */
+  --cyan: #23c6dc; /* HAA accent from the logo. Fills, borders and chart marks only: as text on `paper` it measures 1.9:1 and fails. On the `navy` plate 7.44:1. Means Public in the directory and Sector profile in the explorer. */
+  --coral: #ff5252; /* HAA accent from the logo, and the selection color: `navy` text on a coral fill measures 4.81:1. Never text on `paper` (2.93:1). Also means Upcoming and Workforce. */
+  --gold: #f0c148; /* HAA accent from the logo. Fills, borders and chart marks only (1.55:1 on `paper`; 9.08:1 on `navy`). Means On request, Funding, and the small-group note's marker. */
+  --indigo: #5767ff; /* Category accent: the Dashboards card and the Audience reach section. 4.03:1 on `paper`, still under 4.5:1 for text; 3.5:1 on `navy`, the lowest accent on the plate but above 3:1. */
+  --green: #26e175; /* Category accent: the Maps card and the Facilities section. Fills and marks only (1.59:1 on `paper`; 8.85:1 on `navy`). */
+  --orange: #ff9a3e; /* Category accent: the Toolkits card only. Fills and borders only (1.94:1 on `paper`). */
+  --offwhite: #f5fff7; /* Declared in `:root` but not used anywhere in the Hub. Candidate for removal. */
+  --paper: #f8f5ef; /* Page background, and text on `navy` fills (filled buttons, selected segments, the chart plate). */
+  --paper-2: #f0ece3; /* Raised surfaces: category cards and explorer section cards, plus the noscript note. */
+  --ink: var(--navy); /* Body text. An alias of `navy` (`--ink` in code). On `paper` and `paper-2`. */
+  --ink-soft: #1b4298; /* Secondary text: bylines, labels, counts, source lines, the standfirst. 8.47:1 on `paper`, 7.81:1 on `paper-2`. Also the filled button's hover fill. */
+  --hair: #d9d2c4; /* Hairline rules and resting control borders (chips, search field, toggles). Decorative: 1.38:1 on `paper`, so a control never relies on it alone to be seen. */
+  --houston: var(--navy); /* Explorer only: the Houston series where a chart sits on `paper`. Alias of `navy`. */
+  --national: #73809e; /* Explorer only: the national benchmark on `paper`. Code: color-mix(in srgb, navy 55%, paper). 3.63:1, above the 3:1 needed for graphics; every value is also printed. */
+  --plate-text: var(--paper); /* Chart plate: primary text and values on `navy`. */
+  --plate-soft: #cccfd5; /* Chart plate: secondary text on `navy` (9.83:1). Code: color-mix(in srgb, paper 82%, navy). */
+  --plate-hair: #3b4f7c; /* Chart plate: hairline rules between rows. Code: color-mix(in srgb, paper 22%, navy). */
+  --plate-off: #253c6f; /* Chart plate: empty squares in a unit chart (1.43:1 on `navy`; decorative, values are printed). Code: color-mix(in srgb, paper 13%, navy). */
+  --plate-bench: #9ca4b7; /* Chart plate: the national benchmark's squares (6.14:1 on `navy`). Code: color-mix(in srgb, paper 62%, navy). */
+  --plate-g0: #627194; /* Chart plate: first neutral segment in a stacked unit chart. Code: color-mix(in srgb, paper 38%, navy). */
+  --plate-g1: #40537f; /* Chart plate: second neutral segment in a stacked unit chart. Code: color-mix(in srgb, paper 24%, navy). */
+  --status-internal: #7c89a6; /* Directory status color for Internal records (hard-coded in the STATUS map, not a variable). 3.22:1 on `paper`. No Internal record is listed today. */
+  --row-hover: #f3f0e8; /* Directory row hover background. Code: color-mix(in srgb, paper-2 60%, transparent) over `paper`. */
+  --badge-public: #c1e9ea; /* Public status badge fill; `navy` text on it measures 11.77:1. Code: color-mix(in srgb, accent 26%, paper). */
+  --badge-on-request: #f6e7c4; /* On request status badge fill; `navy` text 12.53:1. */
+  --badge-upcoming: #facbc6; /* Upcoming status badge fill; `navy` text 10.54:1. */
+  --token-fill: #f9d8d3; /* Active filter token fill; `navy` text 11.54:1. Code: color-mix(in srgb, coral 18%, transparent). */
+  --link-underline: #a3aabc; /* Resting underline of quiet links and text buttons (Back to all resources, Copy). Goes to full `navy` on hover. Code: color-mix(in srgb, navy 35%, transparent). */
+  --focus-halo: #b8e7e9; /* Search field focus halo, 4px, beside a `navy` border. Code: color-mix(in srgb, cyan 30%, transparent). Decorative; the border change carries focus. */
+  --selected: var(--coral); /* Role: fill of a selected filter chip and of the mobile filter-count badge, always with `navy` text (4.81:1). */
+  --focus: var(--navy); /* Role: keyboard focus outline, 2px solid. */
+  --status-public: var(--cyan); /* Role: Public records (row accent, badge border). Not yet a variable in code; the STATUS map uses var(--cyan). */
+  --status-on-request: var(--gold); /* Role: Upon request records. Not yet a variable in code; STATUS uses var(--gold). */
+  --status-upcoming: var(--coral); /* Role: Upcoming records. Not yet a variable in code; STATUS uses var(--coral). */
+  --section-sector-profile: var(--cyan); /* Role: explorer Sector profile card and its chart marks. */
+  --section-funding: var(--gold); /* Role: explorer Funding and financial health card. */
+  --section-workforce: var(--coral); /* Role: explorer Workforce card. */
+  --section-audience: var(--indigo); /* Role: explorer Audience reach card. */
+  --section-facilities: var(--green); /* Role: explorer Facilities and space card. */
+  --lift: 0 14px 28px -20px #06205c; /* Category card on hover, with a 3px rise. Code uses var(--navy). */
+}
+:root {
+  --gutter: 28px; /* Page side padding on every page and width (explorer drops to `gutter-phone` under 520px). */
+  --gutter-phone: 16px; /* Explorer side padding under 520px. The homepage keeps 28px. */
+  --section-gap-min: 32px; /* Space above each section and its rule. Code: --gap: clamp(32px, 3.4vw, 52px). */
+  --section-gap-max: 52px; /* Upper bound of --gap, reached at about 1530px wide. */
+  --hero-top: 56px; /* Homepage hero top padding; 40px at 760px and below, 24px under 520px. The explorer hero uses 28px. */
+  --heading-gap: 22px; /* Below an h2. */
+  --chip-gap: 7px; /* Between chips, and between chip rows. */
+  --control-gap: 12px; /* Between buttons in a row (.cta, .pair). */
+  --card-gap: 14px; /* Between category cards; fact-list column gap. */
+  --card-pad: 20px; /* Category card padding (20px sides, 22px bottom). */
+  --column-gap: 36px; /* Between the four homepage columns (Four things, featured figures). */
+  --layout-gap: 40px; /* Filter rail to results; row panel columns; featured figures horizontal gap. */
+  --layout-gap-lg: 44px; /* The two columns of Filter down, then open a row. */
+  --row-pad: 26px; /* Directory row vertical padding; 20px at 760px and below. */
+  --panel-indent: 74px; /* Left indent of an open row's panel: the 54px index column plus the 20px column gap. The row's own 8px side padding isn't added, so panel text starts 8px left of the title. 4px on phones. */
+  --panel-bottom: 38px; /* Bottom padding of an open row's panel; 30px on phones. */
+  --list-end: 80px; /* Space under the last directory row. */
+  --r: 0px; /* Cards, panels, the explorer frame, text boxes: square corners. `--r` in code. */
+  --radius-pill: 99px; /* Every interactive control: buttons, chips, tokens, search field, segmented control, badges. Also the round ends of section rules. */
+  --radius-circle: 50%; /* The expand toggles (34px in rows, 26px in tables). */
+  --radius-row-focus: 8px; /* Corner of the focus outline drawn inside a directory row. */
+  --border-hairline: 1px; /* Rules between rows and facts; control and card borders; the explorer frame (in `navy`). */
+  --border-rule: 2px; /* Section rules (navy, round ends) and the Place sub-tier marker. */
+  --border-marker: 3px; /* Colored top edge of cards; left edge of a key finding, the small-group note and the noscript note. */
+  --focus-width: 2px; /* Keyboard focus outline, solid `navy`. */
+  --focus-offset: 3px; /* Default focus outline offset (buttons, links, cards). */
+  --focus-offset-tight: 2px; /* Chips and text boxes. */
+  --focus-offset-figure: 6px; /* Featured figures on the homepage. */
+  --focus-offset-row: -2px; /* Directory rows: drawn inside the row. */
+  --maxw: 1440px; /* Content max width, centered. `--maxw` in code. */
+  --rail: 260px; /* Filter rail width at 1100px and wider. */
+  --row-index: 54px; /* Directory row index column; 36px at 760px and below. */
+  --fact-term: 120px; /* Term column in a row's fact list (112px in the homepage facet list). */
+  --filter-label: 88px; /* Filter label column between 761px and 1099px. */
+  --bp-xs: 519px; /* max-width. Title wraps; logo moves above it; explorer gutter 16px. */
+  --bp-phone: 559px; /* max-width, explorer only. Frame figures read as sentences; copy buttons become full-width rows. */
+  --bp-sm: 760px; /* max-width. Phone layout: filters collapse behind a toggle, badges move into the panel, buttons stack. */
+  --bp-md: 899px; /* max-width. Explorer cards go to one column; Filter down section stacks (900px there). Explorer selector is sticky from 900px. */
+  --bp-tablet: 1023px; /* max-width, explorer only. Frame figures in two rows of two. */
+  --bp-lg: 1099px; /* max-width. Four-column homepage rows drop to one or two; from 1100px the filters become a sticky left rail. */
+  --dur-swap: 150ms; /* Copy button label swap. */
+  --dur-chip: 180ms; /* Chips, tokens, segmented control. */
+  --dur-base: 200ms; /* Buttons, hovers, underlines, card lift. */
+  --dur-toggle: 250ms; /* Expand toggle circle fill. */
+  --dur-icon: 350ms; /* Toggle icon rotation (300ms in the explorer); view fades. */
+  --dur-panel: 450ms; /* Row panel open and close (grid-template-rows). */
+  --dur-rise: 500ms; /* Directory rows rising in, staggered 45ms per row. */
+  --dur-draw: 950ms; /* Section rule drawing in from the left, after a 150ms delay. */
+  --ease: cubic-bezier(.4,0,.1,1); /* The one easing curve for every transition and animation. `--ease` in code. */
+  --z-sticky: 20; /* The sticky filter bar and the explorer selector. Nothing else is layered. */
+  --opacity-quiet: 0.7; /* The x and the group name inside a filter token; 1 on hover. */
+  --opacity-count: 0.85; /* Counts inside chips; 1 when selected. */
+  --font-sans: "Roobert", system-ui, sans-serif;
+  --text-display: 600 50px/0.98 var(--font-sans); /* Page title (h1), one per page. Fluid: clamp(27px, 3.25vw, 50px); at 760px and below clamp(31px, 8.1vw, 47px). The only SemiBold heading. */
+  --text-figure-xl: 500 66px/1 var(--font-sans); /* Explorer frame numbers. clamp(44px, 4.5vw, 66px); 40px on phones. Tabular numerals. */
+  --text-figure-lg: 500 54px/1 var(--font-sans); /* Lead value on the chart plate. clamp(36px, 3.7vw, 54px). */
+  --text-figure-md: 500 42px/1 var(--font-sans); /* Values in a three-up chart. clamp(30px, 2.9vw, 42px). */
+  --text-snapshot-lead: 500 38px/1.14 var(--font-sans); /* The finding that opens an explorer section card. clamp(25px, 2.65vw, 38px). */
+  --text-card-number: 500 34px/1 var(--font-sans); /* Count on a category card. */
+  --text-figure-sm: 500 28px/1 var(--font-sans); /* Supporting figures under a snapshot. clamp(23px, 2vw, 28px). */
+  --text-h2: 500 30px/1.12 var(--font-sans); /* Section headings. clamp(21px, 2.5vw, 30px). HAA-authored intro headings end with a period. */
+  --text-frame-tag: 500 23px/1.15 var(--font-sans); /* The explorer frame's group line. clamp(19px, 1.6vw, 23px); 19px on phones. */
+  --text-row-title: 500 22px/1.2 var(--font-sans); /* Resource titles in directory rows. clamp(16px, 2.1vw, 22px). Third-party titles keep their own punctuation. */
+  --text-card-heading: 500 20px/1.12 var(--font-sans); /* Explorer section card heading. clamp(17px, 1.6vw, 20px). */
+  --text-h3: 500 17px/1.3 var(--font-sans); /* Sub-headings inside About this data. */
+  --text-subhead: 500 16px/1.3 var(--font-sans); /* Small headings over lists, such as Ways to filter. */
+  --text-standfirst: 400 21px/1.25 var(--font-sans); /* The line under the page title, in `ink-soft`. clamp(17px, 2.2vw, 21px). */
+  --text-emphasis: 500 18px/1.3 var(--font-sans); /* Key findings and featured figures, in `navy`. */
+  --text-body: 400 17px/1.3 var(--font-sans); /* Page default and row summaries. */
+  --text-reading: 400 16.5px/1.42 var(--font-sans); /* Running prose and numbered steps on the homepage. */
+  --text-reading-sm: 400 16px/1.42 var(--font-sans); /* Prose in About this data. */
+  --text-button-lg: 600 15px/1.3 var(--font-sans); /* Homepage hero buttons; the search input uses 15px at 400. */
+  --text-button: 600 14.5px/1.3 var(--font-sans); /* Outline buttons, explorer buttons, segmented control, quiet links. */
+  --text-button-sm: 600 14px/1.3 var(--font-sans); /* Buttons inside an open directory row. */
+  --text-label: 500 14.5px/1.3 var(--font-sans); /* Filter group labels and the hero's meta line (class .mono, which is not a monospace face). */
+  --text-small: 400 14px/1.3 var(--font-sans); /* Bylines, counts, footer links. */
+  --text-term: 500 13.5px/1.3 var(--font-sans); /* Terms in fact lists, legends, the Key finding label. */
+  --text-chip: 500 13px/1.3 var(--font-sans); /* Filter chips and active filter tokens. */
+  --text-caption: 400 13px/1.42 var(--font-sans); /* Source lines and chart notes. */
+  --text-badge: 500 12.5px/1.3 var(--font-sans); /* Status badges in directory rows. */
+  --text-micro: 500 12px/1.3 var(--font-sans); /* The group name inside a filter token. */
+  --text-count: 600 11px/1 var(--font-sans); /* The number in the mobile Filters badge. */
+}
+.display {
+  font-family: var(--font-sans);
+  font-size: 50px;
+  line-height: 0.98;
+  font-weight: 600;
+  letter-spacing: -0.022em;
+}
+.figure-xl {
+  font-family: var(--font-sans);
+  font-size: 66px;
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+.figure-lg {
+  font-family: var(--font-sans);
+  font-size: 54px;
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+.figure-md {
+  font-family: var(--font-sans);
+  font-size: 42px;
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+.snapshot-lead {
+  font-family: var(--font-sans);
+  font-size: 38px;
+  line-height: 1.14;
+  font-weight: 500;
+  letter-spacing: -0.018em;
+}
+.card-number {
+  font-family: var(--font-sans);
+  font-size: 34px;
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.figure-sm {
+  font-family: var(--font-sans);
+  font-size: 28px;
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+.h2 {
+  font-family: var(--font-sans);
+  font-size: 30px;
+  line-height: 1.12;
+  font-weight: 500;
+  letter-spacing: -0.014em;
+}
+.frame-tag {
+  font-family: var(--font-sans);
+  font-size: 23px;
+  line-height: 1.15;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.row-title {
+  font-family: var(--font-sans);
+  font-size: 22px;
+  line-height: 1.2;
+  font-weight: 500;
+  letter-spacing: -0.008em;
+}
+.card-heading {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  line-height: 1.12;
+  font-weight: 500;
+  letter-spacing: -0.014em;
+}
+.h3 {
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.3;
+  font-weight: 500;
+  letter-spacing: -0.006em;
+}
+.subhead {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.3;
+  font-weight: 500;
+  letter-spacing: -0.006em;
+}
+.standfirst {
+  font-family: var(--font-sans);
+  font-size: 21px;
+  line-height: 1.25;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.emphasis {
+  font-family: var(--font-sans);
+  font-size: 18px;
+  line-height: 1.3;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.body {
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.3;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.reading {
+  font-family: var(--font-sans);
+  font-size: 16.5px;
+  line-height: 1.42;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.reading-sm {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.42;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.button-lg {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.button {
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.button-sm {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.label {
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  line-height: 1.3;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.small {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.3;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.term {
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  line-height: 1.3;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.chip {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.3;
+  font-weight: 500;
+  letter-spacing: 0.005em;
+}
+.caption {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.42;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.badge {
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  line-height: 1.3;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.micro {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1.3;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.count {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: 0;
+}
